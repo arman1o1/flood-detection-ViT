@@ -205,3 +205,19 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Local training outputs, checkpoints, and credentials
+flood_detection_vit_lora/
+results/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key
+credentials.json
+.netrc
