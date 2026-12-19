@@ -1,0 +1,109 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flood-detection-vit"
+version = "0.2.0"
+description = "Vision Transformer (ViT) with LoRA fine-tuning, CLI, and Gradio studio for flood scene detection."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Arman" },
+]
+keywords = ["vision-transformer", "vit", "lora", "peft", "flood-detection", "computer-vision", "gradio"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+  "numpy>=1.24",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+inference = [
+  "torch>=2.4",
+  "transformers>=4.46",
+  "peft>=0.12",
+]
+train = [
+  "torch>=2.4",
+  "transformers>=4.46",
+  "peft>=0.12",
+  "datasets>=2.20",
+  "kagglehub>=0.3",
+  "accelerate>=1.1.0",
+]
+app = [
+  "torch>=2.4",
+  "transformers>=4.46",
+  "peft>=0.12",
+  "gradio>=5.0",
+]
+all = [
+  "flood-detection-vit[train,app]",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+
+[project.scripts]
+flood-vit = "flood_vit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/arman1o1/flood-detection-ViT"
+Repository = "https://github.com/arman1o1/flood-detection-ViT"
+Issues = "https://github.com/arman1o1/flood-detection-ViT/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flood_vit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_ignores = true
+disallow_any_generics = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = [
+  "torch",
+  "torch.*",
+  "transformers",
+  "transformers.*",
+  "peft",
+  "peft.*",
+  "datasets",
+  "datasets.*",
+  "kagglehub",
+  "kagglehub.*",
+  "gradio",
+  "gradio.*",
+]
+ignore_missing_imports = true
